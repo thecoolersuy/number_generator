@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:num_generator/widgets/button_widget.dart';
 
 class NumberGeneratorPage extends StatefulWidget {
   const NumberGeneratorPage({super.key});
@@ -17,7 +18,8 @@ class _NumberGState extends State<NumberGeneratorPage> {
   int clicks = 0;
   int correct =0 ;
   int incorrect = 0;
-  final random = new Random();
+  int attempts = 10;
+  final random = Random();
 
   void generateRandom(){
     if(clicks >= 10) return;
@@ -25,12 +27,17 @@ class _NumberGState extends State<NumberGeneratorPage> {
             firstRandomNum = random.nextInt(100) + 1;
             secondRandomNum = random.nextInt(100) + 1;
 
+            while(firstRandomNum == secondRandomNum){
+              secondRandomNum = random.nextInt(100)+1;
+            }
+
             if (secondRandomNum > firstRandomNum) {
               correct++;
             } else {
               incorrect++;
             }
             clicks++;
+            --attempts;
           });
   }
 
@@ -69,7 +76,7 @@ class _NumberGState extends State<NumberGeneratorPage> {
                     width: 190,
                     height: 140,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(30),
                       gradient: LinearGradient(
                         begin: .topCenter,
                           end: .bottomCenter,
@@ -90,11 +97,7 @@ class _NumberGState extends State<NumberGeneratorPage> {
                         ),
 
                         ),
-                        ElevatedButton(onPressed: generateRandom, child: Text("Generate!", style: GoogleFonts.googleSansFlex(
-                          fontSize: 18,
-                          fontWeight: .bold,
-                          color: Color(0xFFfa4e03)
-                        ),))
+                        ButtonWidget(onPressed: generateRandom)
                       ]
                     ) ,
                   ),
@@ -103,7 +106,7 @@ class _NumberGState extends State<NumberGeneratorPage> {
                     width: 190,
                     height: 140,
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(30),
                         gradient: LinearGradient(
                           begin: .topCenter,
                           end: .bottomCenter,
@@ -122,24 +125,138 @@ class _NumberGState extends State<NumberGeneratorPage> {
                               fontSize: 50,
                               fontWeight: FontWeight.bold
                           ),),
-                          ElevatedButton(onPressed: generateRandom, child: Text("Generate!", style: GoogleFonts.googleSansFlex(
-                              fontSize: 18,
-                              fontWeight: .bold,
-                              color: Color(0xFFfa4e03)
-                          ),))
+                          ButtonWidget(onPressed: generateRandom)
                         ]
                     ) ,
                   ),
                 ],
               ),
             ),
-            Column(
-              children: [
-                Text("Result"),
-                Text("Correct : $correct"),
-                Text("Incorrect : $incorrect"),
-                Text(displayResult()),
-              ],
+            SizedBox(height: 20,),
+            Padding(
+              padding: .all(12),
+              child: Column(
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: .circular(30),
+                      gradient: LinearGradient(
+                        begin: .topCenter,
+                        end: .bottomCenter,
+                        colors:[
+                          Color(0xFFfe4c01),
+                          Color(0xFFfe6a01),
+                          Color(0xFFff9901),
+                        ],
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.fromLTRB(5, 8, 4, 20),
+                            child: Text(
+                              "Result (Scoreboard)",
+                              style: GoogleFonts.googleSansFlex(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 18,
+                              ),
+                            ),
+                          ),
+
+                          Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.all(18),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(15),
+                                boxShadow: [BoxShadow(
+                                    color: Color(0xFFed591e),
+                                    offset: Offset(0,5),
+                                    blurRadius: 0,
+                                    spreadRadius: 0
+                                )]
+                            ),
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    Text("Correct",style: GoogleFonts.googleSansFlex(
+                                      fontSize: 17,
+                                      fontWeight: .bold,
+                                      color: Color(0xFF000000)
+                                    ),),
+                                    Spacer(),
+                                    Text(
+                                      "$correct",style: GoogleFonts.googleSansFlex(
+                                        fontSize: 17,
+                                        fontWeight: .bold,
+                                        color: Color(0xFF000000)
+                                    ),
+
+                                    ),
+                                  ],
+                                ),
+
+                                Divider(height: 28),
+
+                                Row(
+                                  children: [
+                                    Text("Incorrect",style: GoogleFonts.googleSansFlex(
+                                        fontSize: 17,
+                                        fontWeight: .bold,
+                                        color: Color(0xFF000000)
+                                    ),),
+                                    Spacer(),
+                                    Text(
+                                      "$incorrect",style: GoogleFonts.googleSansFlex(
+                                        fontSize: 17,
+                                        fontWeight: .bold,
+                                        color: Color(0xFF000000)
+                                    ),
+
+                                    ),
+                                  ],
+                                ),
+
+                                Divider(height: 28),
+
+                                Row(
+                                  children: [
+
+                                    Text("Final Result",style: GoogleFonts.googleSansFlex(
+                                        fontSize: 17,
+                                        fontWeight: .bold,
+                                        color: Color(0xFF000000)
+                                    ),),
+                                    Spacer(),
+                                    Text(
+                                      displayResult(),style: GoogleFonts.googleSansFlex(
+                                        fontSize: 17,
+                                        fontWeight: .bold,
+                                        color: Color(0xFF000000)
+                                    ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(height: 18,),
+                          Text("Attempts Left: $attempts",style: GoogleFonts.googleSansFlex(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 18,
+                          ))
+                        ],
+                      ),
+                    )
+                  ),
+                ],
+              ),
             )
 
           ],
@@ -148,3 +265,5 @@ class _NumberGState extends State<NumberGeneratorPage> {
     );
   }
 }
+
+
